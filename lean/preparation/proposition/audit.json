@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的下标零恰好对应原稿下标一。若按印本的 integers 容许有限个非正项，删去这些项只损失有限个起点，缩小正常数即可保留渐近命题。",
+      "clause": "sequence-domain",
+      "conclusion": "这段量词提供整个结论共用的序列见证。其正性和严格递增性与实际双语题面的要求相同。",
+      "definitions": "以 Lean 的 a i 对应题面的 a_{i+1}。函数 ℕ → ℕ 给出无限定义域和整数值域，平移下标保持相邻关系。",
+      "dependencies": "正性传递只需自然数零为最小元和 StrictMono 蕴含单调。Kitamura 所需逐项正性因此由冻结项的假设提供。",
+      "hypotheses": "0 < a 0 与单调性推出对每个 i 都有 0 < a i。StrictMono 同时排除重复和下降的项。",
+      "nonvacuity": "a i = i + 1 满足正性和严格递增性，说明序列域有元素。满足域条件的序列仍需接受整个阈值尾段的下界检验。",
+      "quantifiers": "先存在量化一整个自然数列。StrictMono 约束所有自然数下标，不随之后选择的实数阈值改变。",
+      "scope_and_credit": "印本第 47 页在与 Szemerédi 合作的段落引入递增整数列。印本第 48 页的补问由署名单作者 Paul Erdős 提出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小公倍数等于 X 的窗口被严格小于号排除。对非整数 X 直接比较实值，Nat.ceil X 在外部定义中只限制枚举前缀。",
+      "clause": "triple-count",
+      "conclusion": "集合基数对应题面的起点数。同一个最小公倍数若在不同窗口出现，各个满足条件的起点都分别计数。",
+      "definitions": "Finset.range 3 的偏移为零、一、二。先取三项的自然数最小公倍数，再转成实数比较，encard 数的是起始下标。",
+      "dependencies": "依赖 Mathlib 的 Finset.range、Finset.lcm 和 Set.encard。外部 Erdos873Supplement.lean 第 20–55 行在相同正性和单调性下证明两种计数相等。",
+      "hypotheses": "a 0 为正且 a 严格递增，所以 a i ≥ i+1。正的窗口最小公倍数至少为 a i，符合条件的起点必在有限前缀中。",
+      "nonvacuity": "以一基序列 1,2,3,… 为例，首个窗口的最小公倍数是 6，在阈值 7 时计入，在阈值 6 时排除。",
+      "quantifiers": "集合条件遍历所有自然数起点 i。比较固定序列 a 和给定的实数 X，最终不等式把窗口长度 k 实例化为三。",
+      "scope_and_credit": "计数定义来自印本第 47 页末至第 48 页首的联合问题段落。RealCount.lean 第 17–45 行和补充计数桥来自 Kitamura 的固定版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c = 0 被明确排除。若某个尾段起点不大于一，可把它提高到至少二并保留尾段上的全部不等式。",
+      "clause": "fixed-witnesses",
+      "conclusion": "证明 wishpool_target_prop 就肯定原问的存在性。证明其否定则排除每组满足条件的序列、正常数和起点。",
+      "definitions": "a 是无限序列，c 是实数正常数，X₀ 是实数尾段起点。Lean 的联合存在量词依次绑定这三个见证。",
+      "dependencies": "此处是闭合存在命题的逻辑结构。目标不需要引入已有上界、无限多次下界或外部证明作为假设。",
+      "hypotheses": "序列首项为正且严格递增，系数严格为正，阈值起点严格大于一。量词依赖由存在量词与其后的全称量词顺序给出。",
+      "nonvacuity": "例如 c = 1 和 X₀ = 2 满足标量取值条件。是否存在同时满足所有尾段不等式的见证仍是命题本身的内容。",
+      "quantifiers": "a、c、X₀ 依次在所有 X 的全称量词之前选定。c 和 X₀ 可以随 a 的选择而定，三者都在整个尾段固定。",
+      "scope_and_credit": "这组见证对应 Erdős 在印本第 48 页式（3）之后对全尺度下界的提问。式（3）的已有结果允许阈值之间有任意空档。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点 X = X₀ 在 Lean 量词之内。把严格入口 X > B 换成 X ≥ B+1 得到同一最终成立条件。X = 2 已表明逐字要求所有正实数会平凡失败。",
+      "clause": "real-threshold-tail",
+      "conclusion": "量词要求下界覆盖整条尾段。RealBridge.lean 第 64–97 行可对任意 X₀ 给出 X ≥ max(2,X₀)，足以触及每条这样的尾段。",
+      "definitions": "实数 atTop 的最终成立展开为存在起点、其后的每个实数都成立。Lean 显式给出此起点和非严格的入口条件。",
+      "dependencies": "固定 Formal Conjectures 比照声明使用 Filter.atTop。其显式尾段与本目标等价，Kitamura 的存在反例声明直接使用实数不等式。",
+      "hypotheses": "X₀ > 1 和 X ≥ X₀ 保证 X > 1，从而实数立方根与自然对数都取正值。阈值域包含非整数。",
+      "nonvacuity": "实数无上界，所以从任意有限 X₀ 起总有阈值可检验。整数立方虽只是其中一部分，其无上界性足以为每个候选起点提供反例阈值。",
+      "quantifiers": "任给实数 X，只要它达到共同起点 X₀，就必须满足结论。否证要求在每个候选起点处或其后给出一次失败。",
+      "scope_and_credit": "印本式（3）报告无上界的一组好阈值。末句的 every X 按该渐近上下文读作所有充分大的阈值，固定 Formal Conjectures 第 74–84 行也采用此解释。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F 等于公式右侧时已经违反冻结目标。固定比照声明使用弱下界，存在情形下把正系数减半即可恢复严格下界，因为 X > 1 时立方根与对数之积为正。",
+      "clause": "strict-logarithmic-bound",
+      "conclusion": "题面的 F 大于下界在 Lean 中写成下界小于 F。否定的反例是 F 小于等于下界，外部定理实际给出 F 严格小于下界。",
+      "definitions": "Lean 的指数一除以三明确是实数，Real.log 是自然对数。左右两边嵌入 EReal 后进行同一个严格比较，右边的基数有限。",
+      "dependencies": "外部 RealBridge.lean 第 138–146 行调用任意大实阈值反例。Erdos873Supplement.lean 第 20–55 行把有限计数与集合基数对齐，再由有限值的实数与 EReal 嵌入保序传递不等式。",
+      "hypotheses": "由 1 < X₀ ≤ X 和 c > 0 得比较基准为正且有限。计数也有限，因为合格起点满足 i+1 ≤ 最小公倍数 < X。",
+      "nonvacuity": "基准 X 的三分之一次幂乘自然对数随阈值趋于无穷。下界要求增长量级，且两侧都不能靠无限基数或非正系数自动满足。",
+      "quantifiers": "系数 c 对序列和所有后续阈值固定。外部反例可随任意给定的 a、c、X₀ 改变，且每次满足 X ≥ X₀。",
+      "scope_and_credit": "式（3）的无穷多次下界归于 Erdős 与 Szemerédi。固定外部否证归于 Kenta Kitamura，覆盖三项的全尾段补问。主猜想另需为任意正指数选择窗口长度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c37033afaa9051900e1de5f4783ff63a2d0373b1534071055d6313708528f642",
+  "repository": "lean4human/L4H-20261214-050619-B01B-EventualLowerBoundForConsecutiveTripleCounts",
+  "reviewer_operation": "site-review-xrF3uChqEKlemvSyyhaiD7gs8zgAIzLSEn_vh5NPtWE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对 HAL hal-01108666v1 的 1992 年期刊版及印本第 47–48 页扫描。书目为 Paul Erdős，Some of my forgotten problems in number theory，Hardy-Ramanujan Journal 15，34–50，DOI 10.46298/hrj.1992.125。冻结稿对应第 48 页式（3）后的一整句提问。式（1）是变窗口长度的主猜想，式（2）是三项上界，式（3）是某一固定序列在任意大的阈值达到的严格三项下界。固定索引快照的附加文字末句对应补问。主问题的开放状态或式（2）、式（3）的已知状态不决定本补问的本站状态。https://hal.science/hal-01108666v1/document#page=16\n\n印本写严格递增整数列和 every X。在其渐近上下文，冻结稿取所有充分大的实数阈值。小阈值的字面阅读会在 X = 2 时平凡失败。任一严格递增整数列终会为正。去掉有限前缀至多损失固定数目的起点，且 X 的三分之一次幂乘对数趋于无穷，降低正常数就保留渐近存在命题。如从整数阈值起读，计数对阈值单调，X 与其向下取整处的尺度函数之比趋于一，同样可缩小正常数扩展到实数。对数底换成自然对数可吸收到系数。\n\n固定 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 第 80–85 行陈述最终弱下界的否定，使用 sorry 并指向外部证明。最终弱下界与冻结稿的最终严格下界在存在量化正常数时等价，弱下界可将正常数减半，因 X > 1 时尺度函数为正。冻结目标固定正向 P，否证提交应证明 ¬P。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/873.lean#L73-L85\n\nKitamura 的固定提交 44cbf183239517795522bd3f18124b08c095cc6d 中，Erdos873.no_eventual_real_log_lower_bound 逐一覆盖任意严格递增正整数列和每个正常数。其证明调用 exists_real_counterexample，针对任意起点 X₀ 给出 X ≥ max(2,X₀) 且计数严格低于相同的下界表达式。RealCount.lean 第 17–45 行给出实阈值有限前缀的计数及前缀界，Erdos873Supplement.lean 第 20–55 行逐向证明该计数等于三项 Set.encard。取外部反例并使用计数等价及实数到 EReal 的保序嵌入即可否证冻结目标。该否证的范围是三项全尺度补问。https://github.com/KitaKen1/erdos-873-lean/blob/44cbf183239517795522bd3f18124b08c095cc6d/lean/RealBridge.lean#L138-L146 https://github.com/KitaKen1/erdos-873-lean/blob/44cbf183239517795522bd3f18124b08c095cc6d/lean/Erdos873Supplement.lean#L20-L55\n\n管理回读 revision 3 的引文和登记与冻结稿一致。第一条标识原句、作者和年份，第二条定位公开索引的附文，第三条的 prior-solution 连到固定外部否证。原刊提出补问并停在提问处，支持 open-question 的原始分类。数论、研究论文和 Erdős 问题标签符合原件。Paul Erdős 是印本和末句的具名作者，联合段落及无穷多次下界照稿归功于 Erdős 和 Szemerédi，后续否证归于 Kitamura。外部仓库 README 的参考栏列了另一篇 Erdős 论文，本站现有书目以 1992 年原刊扫描和期刊 DOI 为据。https://doi.org/10.46298/hrj.1992.125 https://www.erdosproblems.com/873\n\n外部固定提交的 LICENSE 是 Apache License 2.0。重分发源码须遵守其第 4 节关于许可证副本、适用署名和修改标识的条件。冻结题仓说明另记本站原创证明贡献的 CC BY 4.0 条款。本结果完成来源审核。站内 disproved 仍须对应题仓及固定解答提交的必需 CI 通过，从同一运行和尝试核对交付回执，再确认实际落地及站内接受记录。已审读外部源码与声明范围，本地未运行 Lean、Lake 或绑定验证器。https://github.com/KitaKen1/erdos-873-lean/blob/44cbf183239517795522bd3f18124b08c095cc6d/LICENSE",
+  "source_digest": "c563ba081fb0bcfab59b564a0448b389a541032df34798b58b8cfee990267d57",
+  "target_id": "proposition"
+}
